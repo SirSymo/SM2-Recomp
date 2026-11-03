@@ -7,7 +7,7 @@
 
 SM2-Recomp is an unofficial project that recompiles the original Xbox release of Spider-Man 2 for native execution on modern Windows systems.
 
-**Early Development · In-Game · Compatibility and performance improvements ongoing**
+**Early Development · In-Game · Native DX11, widescreen, high-frame-rate and controller improvements**
 
 **https://sm2-recomp.app**
 
@@ -32,29 +32,40 @@ Broader game compatibility, performance, rendering edge cases, and later-game st
 > **SM2-Recomp is experimental software and is not yet considered release-ready.**
 
 ---
+## Latest Implementation Updates
 
+- Widescreen and native UI: Added widescreen/ultra-widescreen handling and native Direct3D 11 rendering of the game's UI quads and text. HUD, menus and other supported UI elements are positioned individually rather than being stretched as a complete 4:3 frame. A small number of non-UI/legacy 2D paths still require further native conversion.
+- Rendering fixes: Addressed the identified intro cutscene glitches, stencil-shadow issues and night-time rendering problems, including night-sky, fog and related scene presentation. Further game-wide validation is ongoing.
+- Frame timing and performance: Improved frame pacing with a native high-resolution game clock, Direct3D 11 presentation and frame limiter. Work is continuing to replace the remaining translated graphics paths with direct native rendering.
+- Frame-rate options and VSync: Added 30, 60, 120 and 144 FPS limits, plus unlocked, and an independently configurable VSync setting. Some movies and fixed-step menu/map transitions deliberately retain the original 30 FPS timing.
+- Controller support: Expanded native input to include Xbox (XInput), DualShock 4 (PS4), DualSense and DualSense Edge, including controller rumble and DualSense adaptive trigger effects. The launcher and in-game controls overlay use prompts and mappings appropriate to the detected controller.
+- Mod loading: Improved modded model/resource loading through .pak index, size, offset and bounds handling. The existing mod manager and resource overlay support remain experimental, particularly with third-party content.
+- Original developer options: Added access to the original game's developer-option values through an experimental in-game panel. Their potential as additional native settings and tools is being investigated.
+- Native audio: Replaced the emulated Xbox sound-chip path by default with native XAudio2 output for the game's DirectSound calls. Audio correctness, effects and edge cases are still being tested. The legacy emulated sound path remains available as a diagnostic fallback.
+---
 ## Development Status
 
 | Component | Status |
 |---|---|
 | Recompiled game execution | ✅ In-game |
-| Xbox runtime / kernel compatibility | 🟡 In development |
+| Xbox runtime / kernel compatibility | 🟢 Functional — Improvements ongoing |
 | XBE loading | 🟢 Implemented |
-| XISO game-data streaming | 🟢 Implemented — Default |
-| Legacy extracted-asset loading | 🟡 Available — Known compatibility issues |
-| Direct3D 11 rendering | 🟢 Functional |
-| Software rendering path | 🟢 Functional |
-| Texture & render-target handling | 🟢 Functional |
-| Internal rendering resolutions | 🟢 Native through 4K |
-| Controller input | 🟢 Functional |
+| XISO game-data streaming | 🟢 	Implemented — Default / recommended |
+| Direct3D 11 rendering | 🟢 Functional — Native GPU output |
+| DirectX12 / Vulkan | 🟡 Initial internal development begun |
+| Native UI rendering | 🟢 Implemented for game UI quads/text — Remaining 2D edge cases |
+| Widescreen / ultra-widescreen | 🟢 Functional - Widescreen validation ongoing |
+| Internal rendering resolutions | 🟢 	Configurable from original resolution through 4K |
+| Controller input | 🟢 Functional - Xbox / DualShock 4 / DualSense / DualSense Edge |
+| DualSense Adaptive Triggers | 🟢 Functional - Fine tuning feel ongoing |
 | Keyboard input | 🟢 Functional |
 | Mouse input / mouse-look | 🟡 Implemented — Improvements ongoing |
-| Audio | 🟡 Functional - Known issues including crackle under investigation |
+| Native audio (XAudio2) | 🟡 Functional - Known issues 	Implemented by default — Ongoing testing and fixes |
 | Save/load system | 🟢 Fixes implemented — Validation ongoing |
 | Render distance settings | 🟡 Initial implementation — Not functional |
-| Frame timing / performance | 🟡 Improvements required |
-| Intro cutscene / shadow rendering | 🟡 Known rendering issues |
-| Runtime stability | 🟢 Stable through tested Chapters 1–3 |
+| Frame timing / performance | 🟡 	Native improvements implemented — Optimisation ongoing |
+| Intro cutscene / shadow rendering | 🟢 	Identified glitches fixed — Further validation ongoing |
+| Runtime stability | 🟢 Stable through tested Chapters 1–4 |
 
 Current internal builds are capable of sustained in-game execution, with the major graphical rendering issues of earlier builds resolved.
 
@@ -157,20 +168,21 @@ A compatibility runtime supplies the Xbox kernel services and hardware-facing fu
 
 ### Current Technology
 
-| | |
+| Technology | Implementation |
 |---|---|
-| **Original Platform** | Microsoft Xbox |
-| **Target Platform** | Modern Windows |
-| **Language** | C++20 |
-| **Build System** | CMake |
-| **Graphics** | Direct3D 11 / Software |
-| **Game-Data Streaming** | XISO (Default) |
-| **Legacy Game-Data Loading** | Extracted assets (Fallback) |
-| **Controller Input** | XInput |
-| **Keyboard / Mouse Input** | Implemented — Experimental |
-| **Internal Resolution** | Native through 4K |
-| **Development Status** | Experimental |
-
+| Original platform | Microsoft Xbox |
+| Target platform | Modern Windows |
+| Main project language | C++20, with C runtime components |
+| Build system | CMake and project build scripts |
+| Recompilation | Static recompilation of a user-supplied Xbox executable |
+| Graphics | Direct3D 11 (plus development software path) |
+| UI | Native Direct3D 11 path for supported game quads and text |
+| Presentation and timing | Native Direct3D 11 swap chain, high-resolution timer and frame limiter |
+| Input | Windows XInput and direct PlayStation HID support; keyboard/mouse |
+| Audio | Native XAudio2 by default; optional legacy fallback |
+| Game data | XISO streaming (default); extracted-asset fallback |
+| Mod support | File overlays, `.pak` resource handling and launcher mod manager |
+| Development status | Experimental / active development |
 
 ---
 
