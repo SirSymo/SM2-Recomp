@@ -55,34 +55,26 @@ Any copyright-protected portions derived from third-party implementations remain
 
 Where required by those terms, the relevant copyright notices, attribution, and licence information must be preserved. Nothing in this notice claims exclusive ownership of third-party-derived material.
 
-## Barlow Font Family
+## Saira and Archivo Narrow Fonts
 
 Files:
 
-- assets/fonts/Barlow-Medium.ttf
-- assets/fonts/Barlow-Regular.ttf
-- assets/fonts/BarlowCondensed-SemiBold.ttf
-- assets/fonts/BarlowSemiCondensed-Medium.ttf
-- assets/fonts/BarlowSemiCondensed-SemiBold.ttf
-- assets/fonts/OFL.txt
+- assets/fonts/Saira/SairaExpanded-BlackItalic.ttf
+- assets/fonts/Saira/SairaExpanded-ExtraBold.ttf
+- assets/fonts/Saira/OFL.txt
+- assets/fonts/ArchivoNarrow/ArchivoNarrow-Bold.ttf
+- assets/fonts/ArchivoNarrow/OFL.txt
 
 Copyright:
 
-Copyright 2017 The Barlow Project Authors.
+Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
+Copyright 2019 The Archivo Narrow Project Authors (https://github.com/Omnibus-Type/ArchivoNarrow)
 
-Licence:
+Licence: SIL Open Font License 1.1.
 
-SIL Open Font License 1.1.
+The complete licence for each font is supplied in the OFL.txt file in that font's folder.
 
-The complete licence supplied with SM2-Recomp is located at:
-
-assets/fonts/OFL.txt
-
-The Barlow font files are not licensed under the SM2-Recomp Source-Available Personal Use License.
-
-Upstream project:
-
-https://github.com/jpt/barlow
+These font files are not licensed under the SM2-Recomp Source-Available Personal Use License.
 
 ## Lucide and Feather Icons
 
