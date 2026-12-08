@@ -1,15 +1,17 @@
- 
 <div align="center">
+
+<img src="docs/banner.png" alt="SM2-Recomp" width="100%">
 
 # Spider-Man 2 — Xbox Recomp
 
-### Experimental native recompilation for modern Windows
+A native Windows recompilation of the original Xbox release of *Spider-Man 2* (2004).
 
-SM2-Recomp is an unofficial project that recompiles the original Xbox release of Spider-Man 2 for native execution on modern Windows systems.
+[![Status](https://img.shields.io/badge/status-early%20development-e3061a)](#current-status)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0a2a4f)](#getting-started)
+[![Renderer](https://img.shields.io/badge/renderer-Direct3D%2011-0a2a4f)](#features)
+[![License](https://img.shields.io/badge/license-source--available-555)](#license)
 
-**Early Development · In-Game · Native DX11, widescreen, high-frame-rate and controller improvements**
-
-**https://sm2-recomp.app**
+[Website](https://sm2-recomp.app) · [Features](#features) · [In progress](#in-progress) · [Roadmap](#roadmap)
 
 </div>
 
@@ -17,331 +19,203 @@ SM2-Recomp is an unofficial project that recompiles the original Xbox release of
 
 ## About
 
-**SM2-Recomp** is an experimental native recompilation project for the original Xbox version of Spider-Man 2.
+SM2-Recomp is an unofficial fan project. It takes the original Xbox version of *Spider-Man 2* and rebuilds it as a native Windows game. It is not an emulator. The game's code is translated into native PC code ahead of time, and a small compatibility layer provides the Xbox services the game expects.
 
-The project translates code from a user-supplied original Xbox executable into native code and provides the Xbox-facing runtime behaviour needed by the game on modern Windows systems.
+You need your own copy of the game. This repository contains no original game content: no executable, disc image, textures, audio or video.
 
-The project does not distribute the original Spider-Man 2 Xbox executable, original game data, or extracted game media assets. A compatible copy of the original Xbox release is required.
-
-Development is still active. Current builds have demonstrated sustained in-game execution through at least Chapters 1–3 during testing, and the major rendering corruption seen during early development has been resolved.
-
-Recent development has introduced **XISO-based game-data streaming as the default method**, internal rendering resolution options up to 4K, initial mouse-look support, improved keyboard controls, and fixes for save/load functionality, animation timing, and gameplay behaviour.
-
-Broader game compatibility, performance, rendering edge cases, and later-game stability are still being validated.
-
-> **SM2-Recomp is experimental software and is not yet considered release-ready.**
-
----
-## Latest Implementation Updates
-
-- Widescreen and native UI: Added widescreen/ultra-widescreen handling and native Direct3D 11 rendering of the game's UI quads and text. HUD, menus and other supported UI elements are positioned individually rather than being stretched as a complete 4:3 frame. A small number of non-UI/legacy 2D paths still require further native conversion.
-- Rendering fixes: Addressed the identified intro cutscene glitches, stencil-shadow issues and night-time rendering problems, including night-sky, fog and related scene presentation. Further game-wide validation is ongoing.
-- Frame timing and performance: Improved frame pacing with a native high-resolution game clock, Direct3D 11 presentation and frame limiter. Work is continuing to replace the remaining translated graphics paths with direct native rendering.
-- Frame-rate options and VSync: Added 30, 60, 120 and 144 FPS limits, plus unlocked, and an independently configurable VSync setting. Some movies and fixed-step menu/map transitions deliberately retain the original 30 FPS timing.
-- Controller support: Expanded native input to include Xbox (XInput), DualShock 4 (PS4), DualSense and DualSense Edge, including controller rumble and DualSense adaptive trigger effects. The launcher and in-game controls overlay use prompts and mappings appropriate to the detected controller.
-- Mod loading: Improved modded model/resource loading through .pak index, size, offset and bounds handling. The existing mod manager and resource overlay support remain experimental, particularly with third-party content.
-- Original developer options: Added access to the original game's developer-option values through an experimental in-game panel. Their potential as additional native settings and tools is being investigated.
-- Native audio: Replaced the emulated Xbox sound-chip path by default with native XAudio2 output for the game's DirectSound calls. Audio correctness, effects and edge cases are still being tested. The legacy emulated sound path remains available as a diagnostic fallback.
----
-## Development Status
-
-| Component | Status |
-|---|---|
-| Recompiled game execution | ✅ In-game |
-| Xbox runtime / kernel compatibility | 🟢 Functional — Improvements ongoing |
-| XBE loading | 🟢 Implemented |
-| XISO game-data streaming | 🟢 	Implemented — Default / recommended |
-| Direct3D 11 rendering | 🟢 Functional — Native GPU output |
-| DirectX12 / Vulkan | 🟡 Initial internal development begun |
-| Native UI rendering | 🟢 Implemented for game UI quads/text — Remaining 2D edge cases |
-| Widescreen / ultra-widescreen | 🟢 Functional - Widescreen validation ongoing |
-| Internal rendering resolutions | 🟢 	Configurable from original resolution through 4K |
-| Controller input | 🟢 Functional - Xbox / DualShock 4 / DualSense / DualSense Edge |
-| DualSense Adaptive Triggers | 🟢 Functional - Fine tuning feel ongoing |
-| Keyboard input | 🟢 Functional |
-| Mouse input / mouse-look | 🟡 Implemented — Improvements ongoing |
-| Native audio (XAudio2) | 🟡 Functional - Known issues 	Implemented by default — Ongoing testing and fixes |
-| Save/load system | 🟢 Fixes implemented — Validation ongoing |
-| Render distance settings | 🟡 Initial implementation — Not functional |
-| Frame timing / performance | 🟡 	Native improvements implemented — Optimisation ongoing |
-| Intro cutscene / shadow rendering | 🟢 	Identified glitches fixed — Further validation ongoing |
-| Runtime stability | 🟢 Stable through tested Chapters 1–4 |
-
-Current internal builds are capable of sustained in-game execution, with the major graphical rendering issues of earlier builds resolved.
-
-Testing through **Chapters 1–3** has so far shown stable runtime behaviour. However, later portions of the game have not yet been validated to the same extent, and additional compatibility issues may still be discovered as testing progresses.
-
-Recent fixes have addressed previously identified save/load problems, animation timing and cycling issues, and gameplay bugs. These changes are implemented but remain subject to broader testing.
-
-Mouse-look functionality and improved keyboard controls have also been introduced, although the current implementations require further refinement.
-
-The present focus is on **remaining rendering glitches, frame timing, performance, and game-wide compatibility validation rather than initial boot-up**.
+> **Note:** SM2-Recomp is still in early development. It is very playable, but it is not a finished PC port. You may run into bugs, so keep backups of your saves.
 
 ---
 
-## Development Progress
+## Current status
 
-SM2-Recomp has progressed rapidly from initial executable analysis and recompilation to sustained in-game execution.
+The game boots, plays, and has been stable through every chapter tested so far (Chapters 1–4). Most of the major rendering problems from earlier builds have been fixed. Work is now focused on performance, polish, and testing the full game from start to finish.
 
-So far work has progressed through:
+🟢 Working  ·  🟡 Experimental  ·  🟠 Partial  ·  ⚪ Planned
 
-- Xbox executable analysis and recompilation
-- Xbox kernel/runtime bring-up
-- Game initialization
-- Graphics initialization
-- Game-data handling and XISO streaming
-- Audio implementation
-- Controller and keyboard input
-- Initial mouse-look implementation
-- Software rendering
-- Direct3D 11 GPU rendering
-- Internal rendering resolution options up to 4K
-- Save/load system implementation and fixes
-- Animation timing and gameplay fixes
-
-Development since then has focused heavily on correcting rendering behaviour, improving runtime compatibility, and resolving gameplay issues.
-
-Major graphical glitches affecting early builds have now been resolved, allowing substantially more accurate in-game rendering.
-
-The game-data loading system has also been updated to use **XISO streaming by default**, replacing the previous reliance on extracted game assets.
-
-The original extracted-asset method remains available as a fallback, but is known to cause unintended execution of game code and persistent gameplay issues. XISO streaming is therefore the recommended and primary method.
-
-Runtime testing has progressed through at least **Chapters 1–3**, with current builds appearing to remain stable throughout the tested sections.
-
-Further testing is required across the remainder of the game to identify additional runtime, rendering, performance, or compatibility issues.
+| Area | Status | Notes |
+|:--|:--|:--|
+| Recompiled game | 🟢 Working | Boots straight into the game |
+| XISO game-data streaming | 🟢 Working | Default method; no extraction needed |
+| Direct3D 11 renderer | 🟢 Working | Native GPU rendering |
+| Widescreen and ultrawide | 🟢 Working | 4:3, 16:10, 16:9, 21:9 and 32:9 |
+| Render resolution | 🟢 Working | Up to 4K |
+| Frame-rate limits and V-Sync | 🟢 Working | 30, 60, 120, 144 or unlocked |
+| Native UI | 🟢 Working | A few older 2D screens remain |
+| Soft shadows and ambient occlusion | 🟢 Working | Optional |
+| Draw distance and population density | 🟢 Working | Recently added; still being tuned |
+| Controller support | 🟢 Working | Xbox, DualShock 4, DualSense, DualSense Edge |
+| Keyboard and mouse | 🟢 Working | Mouse currently behaves like a right stick |
+| Native audio (XAudio2) | 🟢 Working | Some edge cases still being fixed |
+| Save and load | 🟢 Working | Still being tested over longer sessions |
+| Cheats | 🟢 Working | |
+| Costumes | 🟡 Experimental | |
+| Motion modifiers | 🟡 Experimental | |
+| Mod loading | 🟡 Experimental | Results vary with third-party mods |
+| Direct3D 12 and Vulkan renderer | 🟡 Experimental | Falls back to Direct3D 11 |
+| In-game translations | 🟠 Partial | Launcher is fully translated |
+| Native mouse look | ⚪ Planned | |
+| Upscaling, frame generation, ray tracing | ⚪ Planned | Will require Direct3D 12 |
 
 ---
 
-## Rendering
+## Features
 
-Graphics compatibility has been one of the project's primary areas of development.
+### Graphics
 
-SM2-Recomp includes a **Direct3D 11 rendering backend** that translates the rendering behaviour expected by the original Xbox title to modern Windows graphics hardware.
+- Native Direct3D 11 rendering.
+- Widescreen and ultrawide support (Auto, 4:3, 16:10, 16:9, 21:9 and 32:9). The HUD and menus are positioned individually rather than stretched.
+- Render resolutions from the original 640×480 up to 4K.
+- A native UI that draws menus, button prompts and subtitles sharply at any resolution, with redrawn menu artwork. You can switch back to the original UI at any time.
+- Optional soft shadows, which smooth the hard edges of the game's shadows.
+- Optional ambient occlusion (Low or High).
+- Draw distance settings that bring people, cars and props in from up to three times further away.
+- Population density settings for up to four times as many cars and pedestrians.
+- Fixes for the intro cutscenes, stencil shadows, and night-time sky and fog rendering.
 
-Graphics implementation includes support for:
+### Performance and timing
 
-- Triangle rasterisation
-- Depth testing
-- Alpha blending
-- Texture sampling
-- Alpha testing
-- Fog
-- Render targets
-- Xbox graphics-state translation
-- Register-combiner behaviour
-- Visibility and occlusion behaviour
-- Framebuffer and presentation handling
-- Configurable internal rendering resolutions
+- Frame-rate limits of 30 (original), 60, 120 and 144 FPS, plus an unlocked option.
+- A V-Sync setting that is separate from the frame-rate limit.
+- A native high-resolution game clock and frame limiter for more consistent frame pacing.
+- Some movies and menu transitions intentionally keep the original 30 FPS timing.
 
-Internal rendering resolution options now range from the game's native resolution through to **4K**, allowing higher-resolution rendering on modern hardware.
+### Controls
 
-These options affect internal rendering resolution and do not currently provide widescreen or ultra-widescreen aspect-ratio support.
+- Support for Xbox, DualShock 4, DualSense and DualSense Edge controllers.
+- Rumble driven by in-game events such as swinging, landing and taking hits.
+- DualSense adaptive trigger effects.
+- Button prompts that match the connected controller, both in the launcher and in game.
+- Fully rebindable keyboard and mouse controls, with adjustable mouse sensitivity.
 
-A software rendering path is also available for development, comparison and fallback behaviour.
+### Audio
 
-The major graphical corruption encountered during earlier development has now been resolved, and current builds are capable of substantially correct gameplay rendering across the portions tested so far.
+- Native XAudio2 output by default, replacing the emulated Xbox sound hardware.
+- The emulated sound path is still available as a fallback for troubleshooting.
 
-Rendering work is not considered completely finished. **Intro cutscene rendering glitches and shadow-related graphical issues remain known problems**, alongside frame timing and frame-rate limitations.
+### Game data and saves
 
-An initial render-distance configuration option has also been added, although it does not yet produce the intended functional results.
+- The game runs directly from your Xbox disc image (`.iso` / XISO).
+- Saving and loading work, and earlier save issues have been fixed.
+
+### Extras
+
+- **Cheats:** Invincibility, Infinite Reflex Slow-Mo, and a Hero Points multiplier (2×, 5×, 10× or a custom value from 1× to 100×). The multiplier applies only to rewards, never to purchases.
+- **Costumes:** Alternate suits can be selected from a costume page in the in-game menu. Suits unlock as you earn the matching awards.
+- **Motion modifiers (experimental):** Optional movement changes that carry your momentum through wall runs, web zips and landings, plus a head-first dive on L3.
+- **Mods:** Mods placed in the `Mods` folder can be enabled or disabled from the launcher.
+- **Developer options (experimental):** A panel that exposes the game's original developer settings.
+
+Back up your saves before enabling cheats or mods.
+
+### Launcher
+
+- A full launcher covering settings, controls, mods and cheats, usable with a mouse or a controller.
+- An in-game pause menu for changing most options without quitting.
+- Launcher available in English, French, German, Italian and Spanish.
+- A one-click builder that downloads and sets up everything it needs.
 
 ---
 
-## Save System
+## In progress
 
-The save/load system has received further fixes, addressing previously identified issues with save-file handling and asynchronous read behaviour that differed from the original Xbox environment.
-
-Both saving and loading are now implemented with these fixes in place.
-
-Broader validation is still ongoing, particularly across later missions and longer gameplay sessions. Save functionality should therefore continue to be treated as experimental until testing confirms its reliability throughout the game.
+- **Full-game testing.** Chapters 1–4 are stable. Later chapters have not yet been tested to the same degree, so issues there are possible.
+- **Performance and frame pacing.** Ongoing work to replace the remaining translated graphics code with direct native rendering.
+- **Direct3D 12.** An experimental renderer is included and falls back to Direct3D 11 if it cannot start. It will be the foundation for upscaling and ray tracing.
+- **Advanced graphics options.** Texture filtering, anti-aliasing, reflections, ray tracing, window interiors, DLSS / FSR upscaling, frame generation and render scale are listed in Settings but not yet available.
+- **Native mouse look.** The mouse currently acts as a right stick. A proper mouse camera is planned.
+- **Remaining 2D screens.** A small number of older screens still need to move to the native UI.
+- **Audio.** Some effects and edge cases are still being checked.
+- **Translations.** The launcher is translated, but in-game text is not yet fully covered.
 
 ---
 
-## Technical Overview
+## Roadmap
 
-SM2-Recomp uses static recompilation.
+### Already implemented
 
-The build process analyses a user-supplied Spider-Man 2 Xbox executable and uses that input to generate native code locally. The repository itself does not need to contain a copy of the original XBE.
+- XISO game-data streaming
+- Render resolutions up to 4K
+- Widescreen and ultrawide support with correct UI placement
+- 30, 60, 120, 144 and unlocked frame-rate limits, with V-Sync
+- Native UI with redrawn menu artwork
+- Soft shadows and ambient occlusion
+- Draw distance and population density settings
+- Intro cutscene, shadow, sky and fog rendering fixes
+- Save/load, animation timing and gameplay fixes
+- Native XAudio2 audio
+- Xbox and PlayStation controller support, including rumble and adaptive triggers
+- Rebindable keyboard and mouse controls
+- Cheats, costumes, motion modifiers and mod support
+- In-game pause menu and translated launcher
+- Experimental Direct3D 12 renderer
 
-A compatibility runtime supplies the Xbox kernel services and hardware-facing functionality expected by the game, while modern implementations provide graphics, audio, input, and host integration.
+### Public Release
 
-### Current Technology
+The goal for the first public release1 is a stable baseline that can be played from start to finish.
 
-| Technology | Implementation |
-|---|---|
+- Stability testing for the full game beyond Chapter 4
+- Save testing across a complete playthrough
+- A final frame pacing and performance pass
+- Moving the remaining older 2D screens to the native UI
+- Fixing the remaining audio edge cases
+
+### After first public release
+
+- Direct3D 12 as a complete renderer
+- DLSS / FSR upscaling and frame generation
+- Ray-traced reflections and window interiors
+- Texture filtering, anti-aliasing and render scale options
+- Native mouse look
+- Complete in-game translations
+- Broader support for community mods and costumes
+- Vulkan support (under consideration)
+
+Priorities may change as testing uncovers new issues.
+
+---
+
+## Technical overview
+
+SM2-Recomp uses static recompilation. The builder reads your copy of the Xbox executable and generates native code from it locally. No original game code is stored in this repository.
+
+A compatibility runtime provides the Xbox kernel and system services the game depends on. Graphics, audio, input and file access are handled by native Windows implementations.
+
+| Component | Implementation |
+|:--|:--|
 | Original platform | Microsoft Xbox |
-| Target platform | Modern Windows |
-| Main project language | C++20, with C runtime components |
-| Build system | CMake and project build scripts |
-| Recompilation | Static recompilation of a user-supplied Xbox executable |
-| Graphics | Direct3D 11 (plus development software path) |
-| UI | Native Direct3D 11 path for supported game quads and text |
-| Presentation and timing | Native Direct3D 11 swap chain, high-resolution timer and frame limiter |
-| Input | Windows XInput and direct PlayStation HID support; keyboard/mouse |
-| Audio | Native XAudio2 by default; optional legacy fallback |
-| Game data | XISO streaming (default); extracted-asset fallback |
-| Mod support | File overlays, `.pak` resource handling and launcher mod manager |
-| Development status | Experimental / active development |
+| Target platform | Windows (x64) |
+| Languages | C++20 and C |
+| Build system | CMake, Ninja and a PowerShell builder |
+| Graphics | Direct3D 11 (default), Direct3D 12 (experimental), software path for development |
+| UI | Native Direct3D UI, text and button prompts |
+| Timing | Native swap chain, high-resolution clock and frame limiter |
+| Input | XInput, direct PlayStation HID support, keyboard and mouse |
+| Audio | XAudio2 (default), emulated fallback |
+| Game data | XISO streaming (default), extracted-file fallback |
+| Mods | Per-folder `mod.ini`, `.pak` resource overlays, launcher mod manager |
 
 ---
 
-## XboxRecomp
+## Credits
 
-SM2-Recomp builds on XboxRecomp by sp00nznet and its contributors.
+- [XboxRecomp](https://github.com/sp00nznet/xboxrecomp) by sp00nznet and contributors, which provides the static recompilation toolchain and runtime this project is built on.
+- Saira and Archivo Narrow fonts, used under the SIL Open Font License.
 
-XboxRecomp provides the underlying Xbox static-recompilation toolchain and runtime components used during the build and execution process.
-
-SM2-Recomp adds Spider-Man 2-specific integration, compatibility work, graphics behaviour, input and audio fixes, launcher functionality, diagnostics, and title-specific runtime handling.
-
-XboxRecomp and its third-party components remain subject to their own upstream licences.
-
-Upstream project:
-
-https://github.com/sp00nznet/xboxrecomp
-
-See THIRD_PARTY_NOTICES.md for attribution and licensing details.
+Full attribution and licence details are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 
-## Original Game Required
+## License
 
-SM2-Recomp does **not** include or distribute:
+SM2-Recomp's original code and assets are released under the SM2-Recomp Source-Available Personal Use License. It permits personal use, study, modification and contribution while the project is in active development. The licence may become more permissive in future, but any change will not affect the terms of copies already distributed.
 
-- the original Spider-Man 2 Xbox executable
-- original game data archives or disc images
-- extracted textures, models, audio, video, or other game media
-- a complete copy of the original game
-
-Users must provide the required game files separately from a copy to which they have lawful access.
-
-The current build process requires a compatible Xbox executable and corresponding game data.
-
-**XISO-based game-data streaming is now the default runtime method.** The previous extracted-asset loading method remains available as a legacy fallback but is not recommended due to known compatibility and gameplay issues.
-
-SM2-Recomp does not grant any rights in Spider-Man 2 or other third-party game material.
-
----
-
-## Current Priorities
-
-Development is currently focused on:
-
-1. Resolving intro cutscene and shadow rendering glitches
-2. Improving frame timing, frame pacing, and overall performance
-3. Validating recent save/load and gameplay fixes
-4. Testing stability beyond Chapters 1–3
-5. Validating game-wide rendering correctness
-6. Identifying remaining Xbox runtime compatibility issues
-7. Testing later missions, cutscenes, and gameplay systems
-8. Refining mouse-look, keyboard, and controller input behaviour
-9. Testing audio behaviour across the full game and imporving correctness
-10. Establishing a stable baseline for the initial v0.1 release
-
----
-
-## Development Roadmap
-
-### Target: v0.1
-
-The initial v0.1 milestone is focused on establishing a more reliable and functional gameplay baseline, rather than delivering every planned enhancement.
-
-**Implemented / Under Validation**
-
-- Save/load system fixes
-- Animation timing and cycling fixes
-- Gameplay bug fixes
-- XISO compatibility and default game-data streaming
-- Internal rendering resolution options from native through 4K
-- Initial mouse-look support and improved keyboard controls
-
-These features have been implemented, although some remain subject to wider testing and further refinement.
-
-**Remaining v0.1 Requirements**
-
-- Resolve intro cutscene rendering glitches
-- Resolve remaining shadow rendering glitches
-- Improve frame timing, frame pacing, and frame-rate performance
-
-**Additional Features Under Investigation**
-
-- Functional render-distance configuration (initial option added, but not yet working as intended)
-
-### Beyond v0.1
-
-Future development goals include:
-
-- Widescreen and ultra-widescreen support, including correct UI scaling and positioning
-- Further improvements to mouse input, mouse-look, and keyboard controls
-- Configurable 60, 120, and 144 FPS limits, alongside an unlocked frame-rate option
-- VSync support
-- Further frame timing and frame-pacing improvements
-- Mod integration and support for simple gameplay modifications
-- Cheat functionality and implementation
-
-Early investigation into mod and cheat integration is already underway, including identifying suitable game-code functions and integration points for cheats such as invulnerability (god mode) and unlimited Reflex (slow-motion) behaviour.
-
-These capabilities are exploratory and are not currently considered implemented features.
-
-Roadmap items and priorities may change as additional compatibility issues are discovered during development.
-
----
-
-## Project Status
-
-> **Experimental — Active Development**
-
-SM2-Recomp is a development project, not a finished PC port.
-
-Current builds are capable of sustained in-game execution, and major rendering issues affecting earlier builds have been resolved.
-
-Recent development has introduced XISO streaming, higher internal rendering resolution options, input improvements, and multiple gameplay and runtime fixes.
-
-Remaining work includes rendering glitches, frame timing and performance improvements, input refinement, and continued game-wide compatibility testing.
-
-Testing of later portions of the game is still ongoing, and undiscovered compatibility issues should be expected.
-
-Development milestones and public release information will be documented through the project's official channels.
-
----
-
-## Source Availability
-
-SM2-Recomp's original project code and project-owned assets will initially be released under the SM2-Recomp Source-Available Personal Use License.
-
-This initial licence is intended to support public access to the source for personal use, study, experimentation, private modification, and contribution while the project remains under active development.
-
-The licensing model may change as SM2-Recomp matures and reaches a more stable state. Future versions of SM2-Recomp may therefore be released under different or more permissive licence terms.
-
-Any future change in licensing will apply as stated to the relevant release and does not, by itself, alter the licence terms that applied to an earlier copy or version when it was provided.
-
-Redistribution and other uses of SM2-Recomp Project Materials are governed by LICENSE.md.
-
-Third-party components are not relicensed under the SM2-Recomp licence and remain subject to their respective upstream licences.
-
-See:
-
-- LICENSE.md
-- THIRD_PARTY_NOTICES.md
+Third-party components remain under their own licences. See [`LICENSE.md`](LICENSE.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 
 ## Disclaimer
 
-SM2-Recomp is an unofficial, fan-developed project.
+SM2-Recomp is an unofficial, fan-made project. It is not affiliated with, authorised by, sponsored by or endorsed by Activision, Treyarch, Marvel, Microsoft or any other rights holder.
 
-It is not affiliated with, authorised by, sponsored by, or endorsed by Activision, Treyarch, Marvel, Microsoft, or any other rights holder associated with Spider-Man 2.
-
-Spider-Man, Spider-Man 2, Xbox, and all other third-party names, characters, trademarks, game content, and intellectual property remain the property of their respective rights holders.
-
-The SM2-Recomp licence applies only to material for which the SM2-Recomp licensor has authority to grant rights. Third-party material remains subject to its own applicable rights and licence terms.
-
----
-
-<div align="center">
-
-**Spider-Man 2 — Xbox Recomp**
-
-*Exploring native recompilation of the original Xbox release on modern Windows.*
-
-</div>
+Spider-Man, Spider-Man 2, Xbox and all related names, characters, trademarks and game content are the property of their respective owners. This project does not include any original game files. You must use a copy of the game that you legally own.
