@@ -6,7 +6,7 @@
 
 A native Windows recompilation of the original Xbox release of *Spider-Man 2* (2004).
 
-**Now powered by a brand-new static translator, build toolchain, runtime and native game engine, all custom-built from the ground up specifically for this game.**
+**Now powered by a brand-new static translator, build toolchain, runtime and native game engine, all custom-built from the ground up specifically for this project.**
 
 Fully native rendering, audio and input.
 
