@@ -60,7 +60,7 @@ The game boots and plays using the new custom engine and translation toolchain. 
 | Motion modifiers | 🟡&nbsp;Experimental | |
 | Mod loading | 🟡&nbsp;Experimental | Enabled from the launcher, with per-mod settings; switching mods in game can currently crash; results vary with third-party mods |
 | Script mods (Lua) | 🟡&nbsp;Experimental | New; needs further testing in play |
-| In-game translations | 🟠&nbsp;Partial | Launcher is mostly translated; some newer settings and the native pause menu are still English only |
+| In-game translations | 🟠&nbsp;Partial | Launcher is translated; game is not |
 | Upscaling and frame generation | 🟡&nbsp;In&nbsp;progress | Targeted for the first public release |
 | Texture filtering, anti-aliasing and render scale | 🟡&nbsp;In&nbsp;progress | Targeted for the first public release |
 | Modding tools and resources | ⚪&nbsp;Planned | After the first public release |
